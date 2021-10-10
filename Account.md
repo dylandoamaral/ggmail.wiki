@@ -53,3 +53,22 @@ mailbox = account.flagged() # Retrieve your mailbox containing starred messages
 mailbox = account.all_() # Retrieve your mailbox containing all messages
 mailbox = account.junk() # Retrieve your mailbox containing junk messages
 ```
+
+## Create mailbox
+
+You can create a new custom mailbox providing the path.
+
+```python
+mailbox = account.create_mailbox("Parent/MyCustomMailbox")
+```
+
+## Delete mailbox
+
+You can delete a custom mailbox either providing a mailbox instance or a path.
+
+```python
+mailbox = account.mailbox_from_path("Parent/MyCustomMailbox")
+account.delete_mailbox(mailbox)
+# Or
+account.delete_mailbox_from_path("Parent/MyCustomMailbox")
+```
