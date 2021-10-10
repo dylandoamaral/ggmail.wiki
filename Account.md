@@ -32,3 +32,24 @@ account = Account(username="email@gmail.com", password="secret")
 with account:
   # Do stuff with it
 ```
+
+## Fetch mailboxes
+
+By default, GGmail will not fetch your mailboxes when you login. However it will, if you attempt to get a mailbox.
+
+You have several ways to get a mailbox, the best ways to retrieve your target mailbox are:
+
+```python
+mailboxes = account.mailboxes() # Retrieve all mailboxes
+mailboxes = account.customs() # Retrieve all mailboxes that you created
+
+mailbox = account.inbox() # Retrieve your inbox mailbox
+mailbox = account.trash() # Retrieve your trash mailbox
+mailbox = account.drafts() # Retrieve your mailbox containing draft messages
+mailbox = account.important() # Retrieve your mailbox containing important messages based on google algorithm
+mailbox = account.sent() # Retrieve your mailbox containing sent messages
+mailbox = account.no_select() # Retrieve your mailbox containing no_select messages
+mailbox = account.flagged() # Retrieve your mailbox containing starred messages
+mailbox = account.all_() # Retrieve your mailbox containing all messages
+mailbox = account.junk() # Retrieve your mailbox containing junk messages
+```
