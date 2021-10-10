@@ -1,4 +1,4 @@
-## What is an account
+## What is an account ?
 
 An `Account` is the main entry of GGmail.
 
