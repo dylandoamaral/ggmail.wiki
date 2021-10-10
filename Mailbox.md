@@ -1,4 +1,4 @@
-## What is a mailbox
+## What is a mailbox ?
 
 A `Mailbox` is a folder containing your emails. By default gmail provides you many mailboxes such as `trash` or `sent`. You can also create your own custom mailboxes and deal with it using GGmail.
 
