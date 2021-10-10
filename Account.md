@@ -8,7 +8,7 @@ The first time you want to interact with your gmail account, you will have to cr
 
 :warning: You can't use Oauth2 for the moment, you have to allow less secure applications at https://myaccount.google.com/lesssecureapps to be able to interact with your gmail account.
 
-### Manage the account session using login/logout
+### Using login/logout
 
 You can manage a session using `Account.login` and `Account.logout`, you will be able to interact with your gmail account between the two instructions.
 
@@ -21,7 +21,7 @@ account.login()
 account.logout()
 ```
 
-### Manage the account session using context manager
+### Using context manager
 
 You can manage a session using python context manager. It is syntactic sugar that will safely close the session when you are done with it.
 
