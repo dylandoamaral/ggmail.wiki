@@ -29,3 +29,15 @@ message.is_seen() # Check if the message has the flag \Seen
 message.seen() # Add the flag \Seen
 message.unseen() # Remove the flag \Seen
 ```
+
+## Move a message
+
+You can move a message by copying or by moving it. If you move it, it will copy it and add a delete marker to the source message. If you want it to disapear, you will have to set `with_expunge=True` to the function.
+
+```python
+mailbox = mailbox.inbox()
+
+message.copy(mailbox)
+message.move(mailbox) # The source message will not disappear but a deleted flag will be added
+message.move(mailbox, with_expunge=True) # The source message will disappear
+```
