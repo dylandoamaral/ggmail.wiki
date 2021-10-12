@@ -41,4 +41,16 @@ mailbox = account.inbox()
 messages = mailbox.search(all_) # Retrieve all messages from inbox
 ```
 
+Since `v0.2.0`, you can search messages using their uids. Uids are unique message identifiers for the selected mailbox. 
+
+Sometimes, you don't need to retrieve all message information. For example, if you want to unstar all mails, you don't need to know their names and so one and you can just use their uids.
+
+```python
+from ggmail.policy import all_
+from ggmail.flag import Flag
+
+mailbox = account.inbox()
+message_uids = mailbox.search_uids(Flag.FLAGGED) # Retrieve flagged messages uids
+account.remove_flag_messages_using_uids(message_uids, Flag.FLAGGED) # Unstar every messages
+```
 
