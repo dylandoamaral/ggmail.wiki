@@ -10,5 +10,9 @@ The purpose of the library is to provide a simple way to interact with your gmai
 
 ## How to download GGmail ?
 
-You can't download it for the moment because it is not mature enough yet.
+You can download using:
+
+```shell
+pip install ggmail
+```
 
