@@ -2,20 +2,67 @@
 
 An `Account` is the main entry of GGmail.
 
+### Authenticate to your gmail account
+
+You can authenticate using two methods, login and oauth2.
+
+#### Authentication using Login
+
+You can login to you gmail account using your username and your password.
+
+:warning: you have to allow less secure applications at https://myaccount.google.com/lesssecureapps to be able to interact with your gmail account.
+
+```python
+from ggmail import Account, Login
+
+authentication = Login(username="email@gmail.com", password="secret")
+account = Account(authentication=authentication)
+```
+
+#### Authentication using OAuth2
+
+It is more secure to authenticate using an access token provided by google using oauth2. To get this access token, you can check https://developers.google.com/identity/protocols/oauth2.
+
+```python
+from ggmail import Account, OAuth2
+
+authentication = OAuth2(username="email@gmail.com", token="secret")
+account = Account(authentication=authentication)
+```
+
+Here is a very simple example using `google-auth` and `google_auth_oauthlib` libraries:
+
+```python
+from ggmail import Account, OAuth2
+from google.oauth2.credentials import Credentials
+from google_auth_oauthlib.flow import InstalledAppFlow
+
+scopes = ["https://mail.google.com/"]
+
+flow = InstalledAppFlow.from_client_secrets_file("credentials.json", scopes)
+creds = flow.run_local_server(port=0)
+
+authentication = OAuth2(username="email@gmail.com", token=creds.token)
+account = Account(authentication=authentication)
+with account:
+    # Do stuff
+```
+
+
+
 ## Manage the account session
 
 The first time you want to interact with your gmail account, you will have to create an `Account` object. You will then have to create a session. GGmail provides two ways to manage such a session.
-
-:warning: You can't use Oauth2 for the moment, you have to allow less secure applications at https://myaccount.google.com/lesssecureapps to be able to interact with your gmail account.
 
 ### Using login/logout
 
 You can manage a session using `Account.login` and `Account.logout`, you will be able to interact with your gmail account between the two instructions.
 
 ```python
-from ggmail import Account
+from ggmail import Account, Login
 
-account = Account(username="email@gmail.com", password="secret")
+authentication = Login(username="email@gmail.com", password="secret")
+account = Account(authentication=authentication)
 account.login()
 # Do stuff with it
 account.logout()
@@ -26,10 +73,10 @@ account.logout()
 You can manage a session using python context manager. It is syntactic sugar that will safely close the session when you are done with it.
 
 ```python
-from ggmail import Account
+from ggmail import Account, Login
 
-account = Account(username="email@gmail.com", password="secret")
-with account:
+authentication = Login(username="email@gmail.com", password="secret")
+with Account(authentication=authentication) as account:
   # Do stuff with it
 ```
 
